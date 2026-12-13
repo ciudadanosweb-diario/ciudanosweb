@@ -28,6 +28,10 @@ function App() {
   const itemsPerPage = 12; // 3 columnas × 4 filas = 12 artículos por página
 
   useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
+
+  useEffect(() => {
     setCurrentPage(1); // Resetear a página 1 cuando cambia la categoría
     loadArticles(1);
   }, [selectedCategory]);

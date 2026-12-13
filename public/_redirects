@@ -1,7 +1,7 @@
 # Redirecciones para Netlify
 
 # Rutas de artículos van a la función serverless para meta tags
-/article/*  /.netlify/functions/og-tags  200
+/article/*  /.netlify/functions/og-tags/:splat  200
 
 # Todas las demás rutas van al index.html (SPA)
 /*    /index.html   200

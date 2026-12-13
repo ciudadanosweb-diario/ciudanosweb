@@ -113,7 +113,9 @@ export async function handler(event, context) {
     }
 
     const title = article.title || 'Ciudadanos Digital';
-    const description = article.excerpt || article.subtitle || truncateText(stripHtml(article.content)) || article.title || '';
+    const description = truncateText(
+      stripHtml(article.excerpt || article.subtitle || article.content || article.title || '')
+    );
     const publishedTime = article.published_at || article.created_at || new Date().toISOString();
 
     // Generar HTML completo con meta tags dinámicos
